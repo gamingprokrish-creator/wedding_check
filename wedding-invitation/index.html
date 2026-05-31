@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amelia & James — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush: #f4d4d0;
+      --blush-deep: #e8b4b0;
+      --ivory: #faf7f2;
+      --ivory-dark: #f0ebe3;
+      --gold: #c9a962;
+      --gold-light: #e8d5a3;
+      --charcoal: #3d3632;
+      --charcoal-soft: #6b635c;
+      --white: #ffffff;
+      --shadow: rgba(61, 54, 50, 0.08);
+      --shadow-deep: rgba(61, 54, 50, 0.15);
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Lato", system-ui, sans-serif;
+      --section-pad: clamp(4rem, 10vw, 7rem);
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--charcoal);
+      background: var(--ivory);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--charcoal);
+    }
+
+    /* ─── Navigation ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px var(--shadow);
+      padding: 0.75rem 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--charcoal);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--charcoal);
+      position: absolute;
+      left: 0;
+      right: 0;
+      transition: var(--transition);
+    }
+
+    .nav-toggle span:nth-child(1) { top: 0; }
+    .nav-toggle span:nth-child(2) { top: 9px; }
+    .nav-toggle span:nth-child(3) { top: 18px; }
+
+    .nav-toggle.active span:nth-child(1) {
+      top: 9px;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+
+    .nav-toggle.active span:nth-child(3) {
+      top: 9px;
+      transform: rotate(-45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ─── Section utilities ─── */
+    section {
+      padding: var(--section-pad) clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--charcoal-soft);
+      font-size: 1.05rem;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem auto 0;
+      color: var(--gold-light);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1.5rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(244, 212, 208, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 80% 70%, rgba(201, 169, 98, 0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(232, 181, 163, 0.3) 0%, transparent 50%),
+        linear-gradient(165deg, var(--ivory) 0%, var(--blush) 40%, var(--ivory-dark) 100%);
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bokeh-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bokeh-circle:nth-child(1) { width: 120px; height: 120px; top: 15%; left: 10%; animation-delay: 0s; }
+    .bokeh-circle:nth-child(2) { width: 80px; height: 80px; top: 60%; left: 5%; animation-delay: -2s; opacity: 0.6; }
+    .bokeh-circle:nth-child(3) { width: 160px; height: 160px; top: 20%; right: 8%; animation-delay: -4s; }
+    .bokeh-circle:nth-child(4) { width: 100px; height: 100px; bottom: 25%; right: 15%; animation-delay: -1s; opacity: 0.7; }
+    .bokeh-circle:nth-child(5) { width: 60px; height: 60px; bottom: 40%; left: 40%; animation-delay: -3s; }
+    .bokeh-circle:nth-child(6) { width: 140px; height: 140px; top: 45%; left: 25%; animation-delay: -5s; opacity: 0.5; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(12px, -18px) scale(1.05); }
+      66% { transform: translate(-8px, 10px) scale(0.95); }
+    }
+
+    .floral-accent {
+      position: absolute;
+      width: clamp(180px, 25vw, 320px);
+      opacity: 0.12;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .floral-accent--left {
+      bottom: 5%;
+      left: -2%;
+      transform: rotate(-15deg);
+    }
+
+    .floral-accent--right {
+      top: 10%;
+      right: -2%;
+      transform: rotate(15deg) scaleX(-1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-pretitle {
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.5s forwards;
+    }
+
+    .hero-names .amp {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.55em;
+      display: inline-block;
+      margin: 0 0.15em;
+      vertical-align: middle;
+    }
+
+    .hero-date {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--charcoal-soft);
+      letter-spacing: 0.2em;
+      margin: 1.5rem 0 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid var(--gold);
+      color: var(--charcoal);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--charcoal-soft);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s forwards;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.6); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ─── Countdown ─── */
+    .countdown {
+      background: var(--white);
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(1rem, 4vw, 2.5rem);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .countdown-item {
+      min-width: 100px;
+      padding: 1.5rem 1.25rem;
+      background: var(--ivory);
+      border: 1px solid var(--ivory-dark);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .countdown-item::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 2px;
+      background: var(--gold-light);
+    }
+
+    .countdown-value {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1;
+      display: block;
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── Story ─── */
+    .story {
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-dark) 100%);
+    }
+
+    .timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold-light), var(--blush-deep), var(--gold-light));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: -2rem;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 16px var(--shadow);
+      z-index: 1;
+    }
+
+    .timeline-year {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+    }
+
+    .timeline-text {
+      color: var(--charcoal-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ─── Gallery ─── */
+    .gallery {
+      background: var(--white);
+    }
+
+    .gallery-grid {
+      columns: 3;
+      column-gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(61,54,50,0.35) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(61, 54, 50, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-height: 85vh;
+      max-width: 90vw;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+      transform: scale(0.9);
+      transition: transform 0.4s ease;
+    }
+
+    .lightbox.active img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      transition: opacity var(--transition);
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--white);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: background var(--transition);
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+
+    /* ─── Schedule ─── */
+    .schedule {
+      background: var(--ivory);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .schedule-card {
+      background: var(--white);
+      padding: 2rem 1.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--ivory-dark);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .schedule-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+
+    .schedule-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--ivory) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .schedule-time {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .schedule-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .schedule-desc {
+      font-size: 0.9rem;
+      color: var(--charcoal-soft);
+    }
+
+    /* ─── Venue ─── */
+    .venue {
+      background: var(--white);
+    }
+
+    .venue-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .venue-info {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .venue-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .venue-address {
+      color: var(--charcoal-soft);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .venue-address a {
+      color: var(--gold);
+    }
+
+    .map-wrapper {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px var(--shadow);
+      border: 1px solid var(--ivory-dark);
+      aspect-ratio: 16 / 9;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ─── RSVP ─── */
+    .rsvp {
+      background: linear-gradient(165deg, var(--blush) 0%, var(--ivory) 50%, var(--ivory-dark) 100%);
+    }
+
+    .rsvp-form-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: clamp(2rem, 5vw, 3rem);
+      border-radius: 8px;
+      box-shadow: 0 16px 48px var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--ivory-dark);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      background: var(--ivory);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.15);
+    }
+
+    .attendance-toggle {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .attendance-option {
+      flex: 1;
+      position: relative;
+    }
+
+    .attendance-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .attendance-option label {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border: 1px solid var(--ivory-dark);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      color: var(--charcoal-soft);
+      transition: all var(--transition);
+      margin: 0;
+    }
+
+    .attendance-option input:checked + label {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    .meal-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .meal-option {
+      flex: 1;
+      min-width: calc(50% - 0.25rem);
+    }
+
+    .meal-option input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .meal-option label {
+      display: block;
+      text-align: center;
+      padding: 0.65rem;
+      border: 1px solid var(--ivory-dark);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      text-transform: none;
+      letter-spacing: 0;
+      transition: all var(--transition);
+      margin: 0;
+    }
+
+    .meal-option input:checked + label {
+      border-color: var(--gold);
+      background: rgba(201, 169, 98, 0.12);
+      color: var(--charcoal);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem 2rem;
+      margin-top: 0.5rem;
+      background: var(--charcoal);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .form-success p {
+      color: var(--charcoal-soft);
+    }
+
+    .rsvp-form.hidden {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--charcoal);
+      color: var(--ivory);
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .footer-monogram {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-date {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-thanks {
+      max-width: 480px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(250, 247, 242, 0.75);
+      font-style: italic;
+      font-family: var(--font-serif);
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+      opacity: 0.5;
+    }
+
+    .footer-copy {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(250, 247, 242, 0.4);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        columns: 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(280px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+        background: var(--ivory);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        gap: 1.5rem;
+        box-shadow: -8px 0 32px var(--shadow-deep);
+        transform: translateX(100%);
+        transition: transform var(--transition);
+      }
+
+      .nav-links.open {
+        transform: translateX(0);
+      }
+
+      .timeline {
+        padding-left: 1.5rem;
+      }
+
+      .timeline-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        left: -1.6rem;
+      }
+
+      .lightbox-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery-grid {
+        columns: 1;
+      }
+
+      .countdown-item {
+        min-width: 72px;
+        padding: 1rem 0.75rem;
+      }
+
+      .meal-option {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo">A &amp; J</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#countdown">Countdown</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="bokeh" aria-hidden="true">
+      <div class="bokeh-circle"></div>
+      <div class="bokeh-circle"></div>
+      <div class="bokeh-circle"></div>
+      <div class="bokeh-circle"></div>
+      <div class="bokeh-circle"></div>
+      <div class="bokeh-circle"></div>
+    </div>
+    <svg class="floral-accent floral-accent--left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100 20 C60 40 30 80 40 120 C50 160 80 180 100 190 C120 180 150 160 160 120 C170 80 140 40 100 20Z" fill="currentColor" style="color: var(--blush-deep)"/>
+      <ellipse cx="70" cy="90" rx="25" ry="35" transform="rotate(-30 70 90)" fill="currentColor" opacity="0.6"/>
+      <ellipse cx="130" cy="85" rx="22" ry="32" transform="rotate(25 130 85)" fill="currentColor" opacity="0.6"/>
+    </svg>
+    <svg class="floral-accent floral-accent--right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100 20 C60 40 30 80 40 120 C50 160 80 180 100 190 C120 180 150 160 160 120 C170 80 140 40 100 20Z" fill="currentColor" style="color: var(--blush-deep)"/>
+      <ellipse cx="70" cy="90" rx="25" ry="35" transform="rotate(-30 70 90)" fill="currentColor" opacity="0.6"/>
+      <ellipse cx="130" cy="85" rx="22" ry="32" transform="rotate(25 130 85)" fill="currentColor" opacity="0.6"/>
+    </svg>
+    <div class="hero-content">
+      <p class="hero-pretitle">Together with their families</p>
+      <h1 class="hero-names">Amelia <span class="amp">&amp;</span> James</h1>
+      <p class="hero-date">June 14, 2026 · Napa Valley, California</p>
+      <a href="#rsvp" class="hero-cta">Kindly Respond</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="countdown" id="countdown">
+    <header class="section-header reveal">
+      <span class="section-label">Save the Date</span>
+      <h2 class="section-title">Counting Down</h2>
+      <p class="section-subtitle">We can hardly wait to celebrate with you</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="countdown-grid reveal">
+      <div class="countdown-item">
+        <span class="countdown-value" id="days">—</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value" id="hours">—</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value" id="minutes">—</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value" id="seconds">—</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="story" id="story">
+    <header class="section-header reveal">
+      <span class="section-label">How It Began</span>
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-subtitle">Every love story is beautiful, but ours is our favorite</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="timeline">
+      <article class="timeline-item reveal-left">
+        <div class="timeline-icon" aria-hidden="true">☕</div>
+        <p class="timeline-year">2018</p>
+        <h3 class="timeline-title">A Chance Encounter</h3>
+        <p class="timeline-text">We met at a cozy café in San Francisco — James spilled his latte, Amelia offered napkins, and laughter filled the room. A simple moment that changed everything.</p>
+      </article>
+      <article class="timeline-item reveal-left">
+        <div class="timeline-icon" aria-hidden="true">✈️</div>
+        <p class="timeline-year">2020</p>
+        <h3 class="timeline-title">Adventures Together</h3>
+        <p class="timeline-text">From coastal road trips to mountain hikes, we discovered the world side by side. Every journey deepened our bond and our shared dreams.</p>
+      </article>
+      <article class="timeline-item reveal-left">
+        <div class="timeline-icon" aria-hidden="true">🏠</div>
+        <p class="timeline-year">2023</p>
+        <h3 class="timeline-title">Building a Home</h3>
+        <p class="timeline-text">We moved in together and turned a little apartment into a sanctuary filled with plants, Sunday pancakes, and endless conversation.</p>
+      </article>
+      <article class="timeline-item reveal-left">
+        <div class="timeline-icon" aria-hidden="true">💍</div>
+        <p class="timeline-year">2025</p>
+        <h3 class="timeline-title">The Proposal</h3>
+        <p class="timeline-text">At sunset on the vineyard where we'll wed, James got down on one knee. Through happy tears, Amelia said yes — and our forever began.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <header class="section-header reveal">
+      <span class="section-label">Memories</span>
+      <h2 class="section-title">Photo Gallery</h2>
+      <p class="section-subtitle">Snapshots of our journey together</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item reveal" data-index="0"><img src="https://picsum.photos/seed/wed1/600/800" alt="Couple moment 1" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="1"><img src="https://picsum.photos/seed/wed2/600/400" alt="Couple moment 2" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="2"><img src="https://picsum.photos/seed/wed3/600/700" alt="Couple moment 3" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="3"><img src="https://picsum.photos/seed/wed4/600/500" alt="Couple moment 4" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="4"><img src="https://picsum.photos/seed/wed5/600/900" alt="Couple moment 5" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="5"><img src="https://picsum.photos/seed/wed6/600/450" alt="Couple moment 6" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="6"><img src="https://picsum.photos/seed/wed7/600/650" alt="Couple moment 7" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="7"><img src="https://picsum.photos/seed/wed8/600/550" alt="Couple moment 8" loading="lazy" /></div>
+      <div class="gallery-item reveal" data-index="8"><img src="https://picsum.photos/seed/wed9/600/750" alt="Couple moment 9" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <img src="" alt="" id="lightboxImg" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- Schedule -->
+  <section class="schedule" id="schedule">
+    <header class="section-header reveal">
+      <span class="section-label">The Day</span>
+      <h2 class="section-title">Event Schedule</h2>
+      <p class="section-subtitle">Join us for a day of love, laughter, and celebration</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="schedule-grid">
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">💐</div>
+        <p class="schedule-time">3:00 PM</p>
+        <h3 class="schedule-title">Guest Arrival</h3>
+        <p class="schedule-desc">Welcome drinks and garden stroll on the vineyard grounds</p>
+      </article>
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">💒</div>
+        <p class="schedule-time">4:00 PM</p>
+        <h3 class="schedule-title">Ceremony</h3>
+        <p class="schedule-desc">Exchange of vows beneath the oak trees overlooking the valley</p>
+      </article>
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">🥂</div>
+        <p class="schedule-time">5:30 PM</p>
+        <h3 class="schedule-title">Cocktail Hour</h3>
+        <p class="schedule-desc">Champagne, hors d'oeuvres, and live acoustic music</p>
+      </article>
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">🍽️</div>
+        <p class="schedule-time">7:00 PM</p>
+        <h3 class="schedule-title">Reception Dinner</h3>
+        <p class="schedule-desc">Farm-to-table feast with local wines and heartfelt toasts</p>
+      </article>
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">💃</div>
+        <p class="schedule-time">9:00 PM</p>
+        <h3 class="schedule-title">Dancing</h3>
+        <p class="schedule-desc">First dance, open floor, and celebration under the stars</p>
+      </article>
+      <article class="schedule-card reveal">
+        <div class="schedule-icon" aria-hidden="true">✨</div>
+        <p class="schedule-time">11:00 PM</p>
+        <h3 class="schedule-title">Farewell</h3>
+        <p class="schedule-desc">Sparkler send-off as we begin our new chapter together</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Venue -->
+  <section class="venue" id="venue">
+    <header class="section-header reveal">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Venue &amp; Directions</h2>
+      <p class="section-subtitle">We can't wait to welcome you to wine country</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="venue-content reveal">
+      <div class="venue-info">
+        <h3 class="venue-name">Vineyard Estate at Silver Oak</h3>
+        <p class="venue-address">
+          915 Oakville Cross Road<br />
+          Oakville, CA 94562<br />
+          <a href="https://maps.google.com/?q=915+Oakville+Cross+Road+Oakville+CA" target="_blank" rel="noopener">Get Directions →</a>
+        </p>
+      </div>
+      <div class="map-wrapper">
+        <iframe
+          title="Wedding venue map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.0!2d-122.407!3d38.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0x10da86a72d0c83!2sNapa%20Valley%2C%20CA!2m5!1s0x8085809c6c8f4459%3A0x10da86a72d0c83!2sNapa%20Valley%2C%20CA!5e0!3m2!1sen!2sus!4v1"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <header class="section-header reveal">
+      <span class="section-label">Celebrate With Us</span>
+      <h2 class="section-title">RSVP</h2>
+      <p class="section-subtitle">Please respond by May 1, 2026</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+    <div class="rsvp-form-wrapper reveal">
+      <form class="rsvp-form" id="rsvpForm" novalidate>
+        <div class="form-group">
+          <label for="guestName">Full Name</label>
+          <input type="text" id="guestName" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="guestEmail">Email</label>
+          <input type="email" id="guestEmail" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Will you attend?</label>
+          <div class="attendance-toggle">
+            <div class="attendance-option">
+              <input type="radio" id="attendYes" name="attendance" value="yes" required />
+              <label for="attendYes">Joyfully Accepts</label>
+            </div>
+            <div class="attendance-option">
+              <input type="radio" id="attendNo" name="attendance" value="no" />
+              <label for="attendNo">Regretfully Declines</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" id="mealGroup">
+          <label>Meal Preference</label>
+          <div class="meal-options">
+            <div class="meal-option">
+              <input type="radio" id="mealChicken" name="meal" value="chicken" />
+              <label for="mealChicken">Chicken</label>
+            </div>
+            <div class="meal-option">
+              <input type="radio" id="mealFish" name="meal" value="fish" />
+              <label for="mealFish">Salmon</label>
+            </div>
+            <div class="meal-option">
+              <input type="radio" id="mealVeg" name="meal" value="vegetarian" />
+              <label for="mealVeg">Vegetarian</label>
+            </div>
+            <div class="meal-option">
+              <input type="radio" id="mealVegan" name="meal" value="vegan" />
+              <label for="mealVegan">Vegan</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="guestMessage">Message (optional)</label>
+          <textarea id="guestMessage" name="message" rows="3" placeholder="Dietary restrictions or a note for the couple"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send RSVP</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <h3>Thank You!</h3>
+        <p>Your response has been received. We look forward to celebrating with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-monogram">A &amp; J</p>
+    <p class="footer-date">June 14, 2026</p>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p class="footer-thanks">
+      Your presence is the greatest gift we could ask for. Thank you for being part of our story — we are so grateful to share this day with the people we love most.
+    </p>
+    <p class="footer-copy">Made with love · Amelia &amp; James</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const WEDDING_DATE = new Date("2026-06-14T16:00:00");
+
+      // ─── Countdown ───
+      function updateCountdown() {
+        const now = new Date();
+        const diff = WEDDING_DATE - now;
+
+        const els = {
+          days: document.getElementById("days"),
+          hours: document.getElementById("hours"),
+          minutes: document.getElementById("minutes"),
+          seconds: document.getElementById("seconds"),
+        };
+
+        if (diff <= 0) {
+          Object.values(els).forEach((el) => (el.textContent = "0"));
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        els.days.textContent = String(days);
+        els.hours.textContent = String(hours).padStart(2, "0");
+        els.minutes.textContent = String(minutes).padStart(2, "0");
+        els.seconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ─── Navigation scroll state ───
+      const nav = document.getElementById("nav");
+      const navToggle = document.getElementById("navToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      navToggle.addEventListener("click", () => {
+        navToggle.classList.toggle("active");
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navToggle.classList.remove("active");
+          navLinks.classList.remove("open");
+        });
+      });
+
+      // ─── IntersectionObserver scroll reveals ───
+      const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Stagger gallery items
+      document.querySelectorAll(".gallery-item.reveal").forEach((item, i) => {
+        item.style.transitionDelay = `${i * 0.08}s`;
+      });
+
+      // ─── Lightbox ───
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const galleryItems = document.querySelectorAll(".gallery-item");
+      let currentIndex = 0;
+      let gallerySrcs = [];
+
+      galleryItems.forEach((item, index) => {
+        const img = item.querySelector("img");
+        gallerySrcs.push(img.src);
+        item.addEventListener("click", () => openLightbox(index));
+      });
+
+      function openLightbox(index) {
+        currentIndex = index;
+        lightboxImg.src = gallerySrcs[index];
+        lightboxImg.alt = galleryItems[index].querySelector("img").alt;
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + gallerySrcs.length) % gallerySrcs.length;
+        lightboxImg.src = gallerySrcs[currentIndex];
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % gallerySrcs.length;
+        lightboxImg.src = gallerySrcs[currentIndex];
+      }
+
+      document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+      document.getElementById("lightboxPrev").addEventListener("click", showPrev);
+      document.getElementById("lightboxNext").addEventListener("click", showNext);
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showPrev();
+        if (e.key === "ArrowRight") showNext();
+      });
+
+      // ─── RSVP form ───
+      const rsvpForm = document.getElementById("rsvpForm");
+      const formSuccess = document.getElementById("formSuccess");
+      const mealGroup = document.getElementById("mealGroup");
+
+      document.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const attending = document.getElementById("attendYes").checked;
+          mealGroup.style.opacity = attending ? "1" : "0.4";
+          mealGroup.querySelectorAll("input").forEach((inp) => {
+            inp.disabled = !attending;
+            if (!attending) inp.checked = false;
+          });
+        });
+      });
+
+      rsvpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("guestName").value.trim();
+        const email = document.getElementById("guestEmail").value.trim();
+        const attendance = document.querySelector('input[name="attendance"]:checked');
+
+        if (!name || !email || !attendance) {
+          rsvpForm.reportValidity();
+          return;
+        }
+
+        if (attendance.value === "yes") {
+          const meal = document.querySelector('input[name="meal"]:checked');
+          if (!meal) {
+            alert("Please select a meal preference.");
+            return;
+          }
+        }
+
+        rsvpForm.classList.add("hidden");
+        formSuccess.classList.add("show");
+      });
+
+    })();
+  </script>
+</body>
+</html>
